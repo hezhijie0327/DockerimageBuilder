@@ -33,7 +33,7 @@ RUN \
     && echo "QBITTORRENT_VERSION=${QBITTORRENT_VERSION}" \
     && echo "VUETORRENT_VERSION=${VUETORRENT_VERSION}" \
     && git clone -b "master" --depth=1 "https://github.com/qbittorrent/qBittorrent.git" "${WORKDIR}/BUILDTMP/QBITTORRENT" \
-    && git clone -b "master" --depth=1 "https://github.com/VueTorrent/VueTorrent.git" "${WORKDIR}/BUILDTMP/VUETORRENT" \
+    && git clone -b "main" --depth=1 "https://github.com/VueTorrent/VueTorrent.git" "${WORKDIR}/BUILDTMP/VUETORRENT" \
     && export QBITTORRENT_SHA=$(cd "${WORKDIR}/BUILDTMP/QBITTORRENT" && git rev-parse --short HEAD | cut -c 1-4 | tr "a-z" "A-Z") \
     && export QBITTORRENT_CUSTOM_VERSION="-ZHIJIE-${QBITTORRENT_SHA}${PATCH_SHA}" \
     && export VUETORRENT_SHA=$(cd "${WORKDIR}/BUILDTMP/VUETORRENT" && git rev-parse --short HEAD | cut -c 1-4 | tr "a-z" "A-Z") \
